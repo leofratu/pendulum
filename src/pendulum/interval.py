@@ -397,7 +397,8 @@ class Interval(Duration, Generic[_T]):
         return self.__class__, self._getstate(protocol)
 
     def __hash__(self) -> int:
-        return hash((self.start, self.end, self._absolute))
+        # An interval compares equal to the corresponding timedelta.
+        return hash(self.as_duration())
 
     def __eq__(self, other: object) -> bool:
         if isinstance(other, Interval):

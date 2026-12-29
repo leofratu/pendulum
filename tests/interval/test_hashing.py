@@ -1,18 +1,27 @@
 from __future__ import annotations
 
+from datetime import timedelta
+
 import pendulum
 
 
 def test_intervals_with_same_duration_and_different_dates():
     day1 = pendulum.DateTime(2018, 1, 1)
     day2 = pendulum.DateTime(2018, 1, 2)
-    day3 = pendulum.DateTime(2018, 1, 2)
+    day3 = pendulum.DateTime(2018, 1, 3)
 
     interval1 = day2 - day1
     interval2 = day3 - day2
 
     assert interval1 != interval2
     assert len({interval1, interval2}) == 2
+
+
+def test_lookup_with_equal_timedelta():
+    interval = pendulum.date(2018, 1, 2) - pendulum.date(2018, 1, 1)
+    day = timedelta(days=1)
+    assert interval == day
+    assert {interval: "one day"}[day] == "one day"
 
 
 def test_intervals_with_same_dates():
